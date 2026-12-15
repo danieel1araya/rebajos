@@ -1,5 +1,5 @@
 // Cambie la versión cada vez que publique cambios, para que los teléfonos se actualicen.
-const C = 'rebajos-v4';
+const C = 'rebajos-v5';
 const F = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'icon-maskable-512.png', 'apple-touch-icon.png', 'logo.png', 'fonts/ah-400.woff2', 'fonts/ah-700.woff2'];
 

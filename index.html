@@ -29,10 +29,10 @@ button,input{font:inherit;color:inherit}
 <body>
 
 <style>
-header{background:#fff;border-bottom:4px solid var(--navy);padding:4px 0}
+header{background:var(--navy);border-bottom:3px solid var(--green);padding:5px 0}
 header .wrap{display:flex;align-items:center;gap:10px}
-header img{height:40px;width:auto;display:block;flex:none}
-header h1{font-size:clamp(18px,5vw,22px);color:#0b2545}
+header img{height:38px;width:auto;display:block;flex:none;background:#fff;border-radius:8px;padding:2px 4px}
+header h1{font-size:clamp(18px,5vw,22px);color:#fff}
 </style>
 <header><div class="wrap"><img src="logo.png" alt="Café de Altura de San Ramón Especial S.A." width="53" height="40"><h1>Calculadora de rebajos</h1></div></header>
 
@@ -152,6 +152,11 @@ main{padding:6px 0}
   new MutationObserver(upd).observe(cua,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
   window.addEventListener('load',later);
   upd();
+  // "Nuevo cálculo" no salta al campo de cajuelas (evita que se abra el teclado)
+  var nuevo=false;
+  document.getElementById('clr').addEventListener('pointerdown',function(){nuevo=true;setTimeout(function(){nuevo=false},1000)},true);
+  document.getElementById('clr').addEventListener('click',function(){nuevo=true;setTimeout(function(){nuevo=false},300)},true);
+  caj.addEventListener('focus',function(){if(nuevo){caj.blur()}});
 })();
 </script>
 </body>
