@@ -1,7 +1,7 @@
 // Cambie la versión cada vez que publique cambios, para que los teléfonos se actualicen.
-const C = 'rebajos-v6';
+const C = 'rebajos-v7';
 const F = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
-  'icon-maskable-512.png', 'apple-touch-icon.png', 'logo.png', 'fonts/ah-400.woff2', 'fonts/ah-700.woff2'];
+  'icon-maskable-512.png', 'apple-touch-icon.png', 'logo.png', 'logo-claro.png', 'fonts/ah-400.woff2', 'fonts/ah-700.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(F)).then(() => self.skipWaiting()));
